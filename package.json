@@ -1,0 +1,46 @@
+{
+    "name": "forex-nepal",
+    "version": "0.0.1",
+    "description": "Simple, zero-dependency library providing Nepal Rastra Bank forex rates (NPR) with 30-minute in-memory caching.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "type": "commonjs",
+    "keywords": [
+        "forex",
+        "nepal",
+        "exchange-rate",
+        "nrb",
+        "nepal-forex",
+        "currency",
+        "exchange"
+    ],
+    "author": "Biraj Rai",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/birajrai/forex-nepal.git"
+    },
+    "bugs": {
+        "url": "https://github.com/birajrai/forex-nepal/issues"
+    },
+    "homepage": "https://github.com/birajrai/forex-nepal#readme",
+    "scripts": {
+        "build": "tsc",
+        "test": "npm run build && node --test",
+        "prepublishOnly": "npm run build"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3"
+    }
+}
