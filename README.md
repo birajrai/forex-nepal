@@ -45,6 +45,10 @@ const forex = require('forex-nepal');
 - `getAllRates()` → Promise<Record<string, Rate>> — returns normalized rates keyed by ISO3 code.
 - `getRate(code)` → Promise<Rate|null> — returns a single rate or `null` when missing.
 - `convert(amount, from, to)` → Promise<number> — converts `amount` from `from` to `to` using NRB buy/sell rates and `unit`.
+- `getAllRates()` → Promise<Record<string, Rate>> — returns normalized rates keyed by ISO3 code.
+- `getRate(code)` → Promise<Rate|null> — returns a single rate or `null` when missing.
+- `convert(amount, from, to = 'NPR')` → Promise<number> — converts `amount` from `from` to `to` using NRB buy/sell rates and `unit`. The `to` parameter defaults to `NPR` for convenience.
+- `convertToNPR(amount, from)` → Promise<number> — convenience wrapper that converts `amount` from `from` to NPR.
 
 Type `Rate` shape:
 
