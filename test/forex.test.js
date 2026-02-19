@@ -32,6 +32,14 @@ test('forex functions with mocked fetch', async t => {
     const npr = await forex.convert(10, 'USD', 'NPR');
     assert.strictEqual(npr, 10 * sampleData[0].buy);
 
+    // default `to` should be NPR
+    const nprDefault = await forex.convert(10, 'USD');
+    assert.strictEqual(nprDefault, npr);
+
+    // convenience wrapper
+    const nprWrapper = await forex.convertToNPR(10, 'USD');
+    assert.strictEqual(nprWrapper, npr);
+
     const eur = await forex.convert(10, 'USD', 'EUR');
     const expectedEur = (((10 * sampleData[0].buy) / sampleData[0].unit) * sampleData[1].unit) / sampleData[1].sell;
     assert.strictEqual(Number(eur.toFixed(6)), Number(expectedEur.toFixed(6)));
