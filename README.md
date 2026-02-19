@@ -1,6 +1,6 @@
 # forex-nepal
 
-Simple forex rates for Nepal from Nepal Rastra Bank.
+Simple, zero-dependency library providing Nepal Rastra Bank forex rates (NPR) with 30-minute in-memory caching.
 
 ## Install
 
@@ -197,3 +197,9 @@ MIT — see `LICENSE`.
 ## Notes
 
 This package intentionally keeps the API tiny and dependency-free. For heavy production use consider adding shared caching (Redis) or request retries/timeouts depending on your environment.
+
+## Data source & attribution
+
+- This library uses the official Nepal Rastra Bank (NRB) forex API: https://www.nrb.org.np/api/forex/v1/app-rate.
+- All rate data is provided by the Nepal Rastra Bank. Please credit Nepal Rastra Bank when displaying or publishing rates retrieved via this library.
+- Respect NRB usage policies and avoid excessive polling — this package includes a 30-minute in-memory cache to reduce requests. If you need a higher-scale deployment, consider adding a shared cache (Redis) and obey any terms of service from the NRB website.
