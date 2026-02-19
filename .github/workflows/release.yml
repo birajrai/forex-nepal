@@ -1,0 +1,51 @@
+name: Release on version bump
+
+on:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Read package.json and check/create release
+              uses: actions/github-script@v6
+              with:
+                  script: |
+                      const fs = require('fs');
+                      const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+                      if (!pkg.version) throw new Error('package.json has no version');
+                      const version = pkg.version;
+                      const tag = `v${version}`;
+                      const { owner, repo } = context.repo;
+
+                      core.info(`Package version: ${version} → tag ${tag}`);
+
+                      try {
+                        await github.rest.repos.getReleaseByTag({ owner, repo, tag });
+                        core.info(`Release ${tag} already exists — skipping.`);
+                      } catch (err) {
+                        if (err.status === 404) {
+                          core.info(`Release ${tag} not found — creating release.`);
+                          await github.rest.repos.createRelease({
+                            owner,
+                            repo,
+                            tag_name: tag,
+                            name: tag,
+                            body: `Release ${tag}`,
+                            draft: false,
+                            prerelease: false
+                          });
+                          core.info(`Release ${tag} created.`);
+                        } else {
+                          throw err;
+                        }
+                      }
