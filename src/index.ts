@@ -72,7 +72,7 @@ export async function getRate(code: string): Promise<Rate | null> {
     return rates[code.toUpperCase()] || null;
 }
 
-export async function convert(amount: number, from: string, to: string): Promise<number> {
+export async function convert(amount: number, from: string, to: string = 'NPR'): Promise<number> {
     from = from.toUpperCase();
     to = to.toUpperCase();
 
@@ -99,4 +99,8 @@ export async function convert(amount: number, from: string, to: string): Promise
         if (!r) throw new Error(`Unsupported currency: ${to}`);
         return (npr * r.unit) / r.sell;
     }
+}
+
+export async function convertToNPR(amount: number, from: string): Promise<number> {
+    return convert(amount, from, 'NPR');
 }
